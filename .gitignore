@@ -1,0 +1,7 @@
+# Only the invitation itself is published.
+
+# Working files: the kankotri scan, original photographs, pictures not used on the site.
+_work/
+
+# The local preview server and the page that composes the music stay on this computer.
+tools/
