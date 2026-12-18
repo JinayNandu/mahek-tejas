@@ -28,7 +28,7 @@
     const v = D.venues[ev.venue];
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.calendar.title) +
       '&dates=' + ev.calendar.start + '/' + ev.calendar.end +
-      '&location=' + encodeURIComponent(v.name + ', ' + v.lines.join(' ')) +
+      '&location=' + encodeURIComponent(v.name.replace(/,\s*$/, '') + ', ' + v.lines.join(' ')) +
       '&details=' + encodeURIComponent(D.hashtag);
   };
   const time = (t) => {
@@ -45,22 +45,17 @@
   // a photograph of the couple in a gold arch
   const arch = (photo, focus) => '<div class="arch__img"><img src="' + esc(asset(photo)) + '" alt="' + esc(D.bride + ' & ' + D.groom) + '" loading="lazy" decoding="async" style="object-position:' + esc(focus || '50% 50%') + '"></div>';
 
-  // The first card: the invitation itself, worded as the family wrote it.
+  /*
+   * The first card: the invitation itself, worded as the family wrote it. The content
+   * file lists its lines in order, each with the kind of line it is (see the styles
+   * named invite__label, invite__strong, invite__ask, invite__text, invite__name,
+   * invite__of, invite__join, invite__date and invite__place).
+   */
   function cardInvite() {
-    const I = D.invitation;
-    const join = (word) => rise('<span>' + esc(word) + '</span>', 'p', 'invite__join');
+    const lines = (v) => (Array.isArray(v) ? v : [v]).map(esc).join('<br>');
     return rise(Art.toran(), 'div', 'art invite__art') +
       rise(D.invocation.map((t) => '<span>' + esc(t) + '</span>').join(''), 'p', 'invite__gu') +
-      rise('<p class="invite__label">' + esc(I.blessing) + '</p><p class="invite__elders">' + I.elders.map(esc).join('<br>') + '</p>', 'div', 'invite__bless') +
-      rise(esc(I.invite), 'p', 'invite__ask') +
-      rise(esc(D.bride), 'h2', 'invite__name') +
-      rise(esc(I.brideOf), 'p', 'invite__of') +
-      join(I.joiner) +
-      rise(esc(D.groom), 'h2', 'invite__name') +
-      rise(esc(I.groomOf), 'p', 'invite__of') +
-      join(I.on) +
-      rise(esc(I.date), 'p', 'invite__date') +
-      rise(I.place.map(esc).join('<br>'), 'p', 'invite__place');
+      D.invitation.map((b) => rise(b[0] === 'join' ? '<span>' + esc(b[1]) + '</span>' : lines(b[1]), b[0] === 'name' ? 'h2' : 'p', 'invite__' + b[0])).join('');
   }
 
   // Haldi, Sangeet, the Wedding: the words, the day, the timings, the venue.
@@ -69,24 +64,27 @@
     return rise(art, 'div', 'art art--shrink') +
       rise(esc(ev.title), 'h2', 'title' + (ev.title.length > 11 ? ' title--long' : '')) +
       (ev.gu ? rise(esc(ev.gu), 'p', 'title-gu') : '') +
-      rise(ev.text.map((p) => '<p>' + esc(p) + '</p>').join(''), 'div', 'prose') +
+      (ev.lead ? rise(esc(ev.lead), 'p', 'where__label lead') : '') +
+      rise(ev.text.map((p) => '<p>' + esc(p) + '</p>').join(''), 'div', 'prose' + (ev.lead ? ' prose--verse' : '')) +
       (ev.photo ? rise(arch(ev.photo, ev.photoFocus), 'div', 'arch arch--mid' + (ev.photoWide ? ' arch--wide' : '')) : '') +
       rise(esc(ev.day), 'p', 'when') +
       rise(ev.schedule.map((r) => '<li' + (r[0] === ev.key ? ' class="is-key"' : '') + '><span class="plan__t">' + time(r[1]) + '</span><i></i><span class="plan__n">' + esc(r[0]) + '</span></li>').join(''), 'ul', 'plan') +
-      rise('<p class="where__label">' + esc(T.venue) + '</p><p class="where__name">' + esc(v.name) + '</p><p class="where__addr">' + esc(v.lines.join(' ')) + '</p>', 'div', 'where') +
+      (ev.extra ? rise('<p class="where__label">' + esc(ev.extra.label) + '</p><p class="extra__names">' + ev.extra.names.map(esc).join('<br>') + '</p>', 'div', 'extra') : '') +
+      rise('<p class="where__label">' + esc(v.label || T.venue) + '</p><p class="where__name">' + esc(v.name) + '</p><p class="where__addr">' + esc(v.lines.join(' ')) + '</p>', 'div', 'where') +
       rise(directions(v) + (ev.calendar ? '<a class="btn btn--small" href="' + esc(calUrl(ev)) + '" target="_blank" rel="noopener">' + Art.icon.cal + esc(T.calendar) + '</a>' : ''), 'div', 'actions');
   }
 
+  // The last card: the hosts, those who wait for the guest, and the days left to go.
   function cardRegards() {
     const R = D.regards;
     return rise(arch(R.photo, R.photoFocus), 'div', 'arch') +
-      rise(esc(R.kicker), 'p', 'kicker', '', 'margin-top:10px') +
-      rise(esc(R.title), 'h2', 'title' + (R.title.length > 11 ? ' title--long' : '')) +
+      (R.kicker ? rise(esc(R.kicker), 'p', 'kicker', '', 'margin-top:12px') : '') +
+      (R.title ? rise(esc(R.title), 'h2', 'title' + (R.title.length > 11 ? ' title--long' : '')) : '') +
       rise(esc(R.gu), 'p', 'regards__gu') +
+      (R.verse ? rise(R.verse.map((l) => '<span>' + esc(l) + '</span>').join(''), 'p', 'regards__verse') : '') +
       rise(esc(R.hosts), 'h3', 'regards__hosts') +
-      rise(esc(R.hostsNote), 'p', 'regards__note') +
-      rise('<p class="regards__label">' + esc(R.awaiting.label) + '</p><p class="regards__people">' + R.awaiting.names.map(esc).join('<br>') + '</p>', 'div', 'regards__group') +
-      rise('<p class="regards__label">' + esc(R.little.label) + '</p><p class="regards__people">' + esc(R.little.names) + '</p>', 'div', 'regards__group') +
+      (R.hostsNote ? rise(esc(R.hostsNote), 'p', 'regards__note') : '') +
+      R.groups.map((g) => rise('<p class="regards__label">' + esc(g.label) + '</p><p class="regards__people">' + g.names.map(esc).join('<br>') + '</p>', 'div', 'regards__group')).join('') +
       rise('<p class="regards__label">' + esc(R.countdown) + '</p><div class="count" id="count"></div>', 'div', 'regards__group', 'id="countWrap"') +
       rise(esc(D.hashtag), 'p', 'regards__tag') +
       rise('<button class="btn btn--small" type="button" data-act="replay">' + Art.icon.replay + esc(T.replay) + '</button>', 'div', 'actions');
@@ -219,7 +217,10 @@
   function countdown() {
     const ms = new Date(D.weddingAt).getTime() - Date.now();
     if (!(ms > 0)) { $('countWrap').hidden = true; return; }   // the day has come: nothing left to count
-    const mins = Math.floor(ms / 60000), d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+    const mins = Math.floor(ms / 60000);
+    // (an edition may count in its own numerals)
+    const num = (n) => (T.digits ? String(n).replace(/\d/g, (c) => T.digits.charAt(+c)) : n);
+    const d = num(Math.floor(mins / 1440)), h = num(Math.floor((mins % 1440) / 60)), m = num(mins % 60);
     $('count').innerHTML = '<div><b>' + d + '</b><span>' + esc(T.days) + '</span></div><div><b>' + h + '</b><span>' + esc(T.hours) + '</span></div><div><b>' + m + '</b><span>' + esc(T.minutes) + '</span></div>';
   }
 

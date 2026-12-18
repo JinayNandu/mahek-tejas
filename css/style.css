@@ -438,6 +438,9 @@ body.is-popping .page.is-current .leaf { transform-origin: 50% 60%; animation: c
 .where__label { font-family: var(--caps); font-size: 12px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-d); }
 .where__name { margin-top: 3px; font-size: clamp(22px, 6.2vw, 25px); font-weight: 600; line-height: 1.16; color: var(--ink); text-wrap: balance; }
 .where__addr { margin: 4px auto 0; max-width: 34ch; font-size: clamp(17.5px, 4.8vw, 19.5px); line-height: 1.34; color: var(--ink); text-wrap: balance; }
+/* a few names that belong to one of the day's events */
+.extra { margin-top: 18px; }
+.extra__names { margin: 4px auto 0; font-size: clamp(17.5px, 4.8vw, 19.5px); line-height: 1.4; color: var(--ink); }
 .actions { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 10px; }
 
 /* a photograph of the two of them, framed in a gold arch */
@@ -456,9 +459,9 @@ body.is-popping .page.is-current .leaf { transform-origin: 50% 60%; animation: c
 
 .invite__art { max-width: 300px; }
 .invite__gu { margin-top: 2px; font-family: var(--gu); font-size: 15px; font-weight: 600; letter-spacing: .03em; color: var(--accent); display: flex; justify-content: center; gap: 2px 14px; flex-wrap: wrap; }
-.invite__bless { margin-top: 14px; }
-.invite__label { margin: 0 auto; max-width: 24em; font-family: var(--caps); font-size: 12px; font-weight: 600; letter-spacing: .24em; line-height: 1.5; text-transform: uppercase; color: var(--gold-d); text-wrap: balance; }
-.invite__elders { margin-top: 5px; font-size: clamp(19.5px, 5.4vw, 22px); font-weight: 600; line-height: 1.26; color: var(--ink); }
+.invite__label { margin: 14px auto 0; max-width: 24em; font-family: var(--caps); font-size: 12px; font-weight: 600; letter-spacing: .24em; line-height: 1.5; text-transform: uppercase; color: var(--gold-d); text-wrap: balance; }
+.invite__text { margin: 12px auto 0; max-width: 32ch; font-size: clamp(18.5px, 5.1vw, 21px); line-height: 1.36; color: var(--ink); text-wrap: balance; }
+.invite__strong { margin-top: 5px; font-size: clamp(19.5px, 5.4vw, 22px); font-weight: 600; line-height: 1.26; color: var(--ink); }
 .invite__ask { margin: 14px auto 0; max-width: 30ch; font-style: italic; font-size: clamp(19.5px, 5.4vw, 22px); line-height: 1.3; color: var(--ink); text-wrap: balance; }
 .invite__name { margin-top: 8px; font-family: var(--script); font-weight: 400; font-size: clamp(66px, 19vw, 88px); line-height: 1.16; color: var(--accent); }
 .invite__of { margin: 6px auto 0; max-width: 34ch; font-size: clamp(17.5px, 4.8vw, 19.5px); line-height: 1.3; color: var(--ink); text-wrap: balance; }
@@ -472,6 +475,9 @@ body.is-popping .page.is-current .leaf { transform-origin: 50% 60%; animation: c
 /* ---------- warm regards ---------- */
 
 .regards__gu { text-wrap: balance; margin: 10px auto 0; max-width: 24ch; font-family: var(--gu); font-size: 19px; font-weight: 600; line-height: 1.5; color: var(--accent); }
+.regards__verse { margin: 12px auto 0; max-width: 34ch; font-size: clamp(18px, 5vw, 20.5px); line-height: 1.4; color: var(--ink); }
+.regards__verse span { display: block; text-wrap: balance; }
+.regards__verse span + span { margin-top: 3px; }
 .regards__hosts { margin: 12px auto 0; max-width: 11em; font-family: var(--script); font-weight: 400; font-size: clamp(38px, 10.8vw, 48px); line-height: 1.14; color: var(--ink); text-wrap: balance; }
 .regards__note { margin-top: 2px; font-family: var(--caps); font-size: 12px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--ink-soft); }
 .regards__group { margin-top: 16px; }
@@ -531,6 +537,74 @@ body.is-book .bar, body.is-book .pager { opacity: 1; }
 
 /* sparkles under the finger, and drifting petals */
 .fx { position: fixed; inset: 0; z-index: 55; width: 100%; height: 100%; pointer-events: none; }
+
+
+/* ==========================================================================
+   The Gujarati editions
+   The same cards, set in a Gujarati face: no capitals or letter-spacing (they
+   break the script apart), a little smaller and with more room between lines.
+   ========================================================================== */
+
+html[lang="gu"] { --caps: var(--gu); --script: var(--gu); }
+html[lang="gu"] .kicker, html[lang="gu"] .btn, html[lang="gu"] .chip, html[lang="gu"] .link, html[lang="gu"] .skip,
+html[lang="gu"] .eyebrow, html[lang="gu"] .landing__date, html[lang="gu"] .invite__label, html[lang="gu"] .invite__join,
+html[lang="gu"] .where__label, html[lang="gu"] .regards__label, html[lang="gu"] .regards__note, html[lang="gu"] .count span { letter-spacing: .02em; text-transform: none; }
+
+/* the landing and the film */
+html[lang="gu"] .eyebrow { font-size: 19px; font-weight: 700; color: var(--dusty-deep); }
+html[lang="gu"] .names { margin-top: 2px; font-weight: 700; font-size: clamp(40px, 11.6vw, 80px); line-height: 1.34; }
+html[lang="gu"] .names em { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: .8em; top: 0; margin: 0 .18em; }
+html[lang="gu"] .landing__date { margin-top: 6px; font-size: 17px; }
+html[lang="gu"] .btn { font-size: 16.5px; font-weight: 600; }
+html[lang="gu"] .btn--small { font-size: 15px; }
+html[lang="gu"] .link { font-size: 15px; }
+html[lang="gu"] .skip { font-size: 14px; }
+html[lang="gu"] .chip { font-size: 14px; }
+html[lang="gu"] .lines p { font-style: normal; font-weight: 600; font-size: clamp(19px, 5.2vw, 30px); line-height: 1.55; }
+
+/* type on a card */
+html[lang="gu"] .title { font-weight: 700; font-size: clamp(34px, 9.8vw, 44px); line-height: 1.4; }
+html[lang="gu"] .title--long { font-size: clamp(34px, 9.8vw, 44px); }
+html[lang="gu"] .prose, html[lang="gu"] .invite__text, html[lang="gu"] .invite__of, html[lang="gu"] .invite__place,
+html[lang="gu"] .where__addr, html[lang="gu"] .extra__names, html[lang="gu"] .regards__verse, html[lang="gu"] .regards__people { font-size: clamp(16px, 4.5vw, 18.5px); line-height: 1.62; }
+html[lang="gu"] .prose--verse { font-weight: 600; }
+html[lang="gu"] .prose--verse p { text-wrap: balance; }
+html[lang="gu"] .prose--verse p + p { margin-top: 4px; }
+html[lang="gu"] .lead { margin-top: 14px; }
+html[lang="gu"] .lead + .prose { margin-top: 4px; }
+html[lang="gu"] .where__label, html[lang="gu"] .regards__label, html[lang="gu"] .invite__label, html[lang="gu"] .kicker { font-size: 17px; font-weight: 700; line-height: 1.5; }
+html[lang="gu"] .when { font-size: clamp(17px, 4.8vw, 20px); font-weight: 700; line-height: 1.5; text-wrap: balance; }
+html[lang="gu"] .where__name { font-size: clamp(19px, 5.4vw, 22.5px); font-weight: 700; line-height: 1.45; }
+
+/* the day's timings as the kankotri prints them: a small box each, name over time */
+html[lang="gu"] .plan { grid-template-columns: 1fr 1fr; gap: 9px; max-width: min(100% - 22px, 360px); }
+html[lang="gu"] .plan li { display: flex; flex-direction: column-reverse; justify-content: center; padding: 8px 6px 7px; border-radius: 13px; border: 1px solid rgba(184, 150, 62, .6); background: rgba(255, 255, 255, .42); }
+html[lang="gu"] .plan li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; min-width: calc(50% - 5px); }
+html[lang="gu"] .plan i { display: none; }
+html[lang="gu"] .plan__n { text-align: center; font-size: clamp(16.5px, 4.6vw, 18.5px); font-weight: 700; line-height: 1.45; color: var(--accent); }
+html[lang="gu"] .plan__t { text-align: center; font-size: clamp(15px, 4.2vw, 17px); font-weight: 500; line-height: 1.5; color: var(--ink); white-space: normal; }
+html[lang="gu"] .plan .is-key { border-color: var(--accent); background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 3px rgba(184, 150, 62, .2); }
+
+/* the first card */
+html[lang="gu"] .invite__gu { font-size: 15.5px; }
+html[lang="gu"] .invite__ask { margin-top: 12px; font-style: normal; font-weight: 700; font-size: clamp(17px, 4.8vw, 19.5px); line-height: 1.5; }
+html[lang="gu"] .invite__text { margin-top: 6px; max-width: 30em; }
+html[lang="gu"] .invite__name { margin-top: 6px; font-weight: 700; font-size: clamp(40px, 11.6vw, 52px); line-height: 1.36; }
+html[lang="gu"] .invite__of { margin-top: 6px; max-width: 30em; }
+html[lang="gu"] .invite__name + .invite__of { margin-top: 0; }
+html[lang="gu"] .invite__join { margin-top: 10px; font-size: 18px; font-weight: 700; }
+html[lang="gu"] .invite__join span { margin-right: 0; }
+html[lang="gu"] .invite__strong { margin-top: 14px; font-size: clamp(16.5px, 4.7vw, 19px); font-weight: 700; line-height: 1.6; color: var(--accent-2, var(--accent)); text-wrap: balance; }
+html[lang="gu"] .invite__label { margin-top: 16px; }
+html[lang="gu"] .invite__place { margin-top: 2px; }
+html[lang="gu"] .invite__place::first-line { font-weight: 700; }
+
+/* the last card */
+html[lang="gu"] .regards__gu { margin-top: 14px; max-width: 13em; font-size: clamp(22px, 6.3vw, 27px); font-weight: 700; line-height: 1.5; }
+html[lang="gu"] .regards__verse { margin-top: 12px; max-width: 30em; }
+html[lang="gu"] .regards__hosts { font-weight: 700; font-size: clamp(24px, 6.9vw, 30px); line-height: 1.45; color: var(--accent); }
+html[lang="gu"] .count span { font-size: 13px; }
+html[lang="gu"] .regards__tag { font-family: 'Cormorant Garamond', Georgia, serif; }
 
 /* ==========================================================================
    Wider and shorter screens

@@ -71,25 +71,28 @@ window.INVITE = {
     'With Shiv and Parvati’s blessings, here’s to our happily ever after.',
   ],
 
-  // The first card: the invitation itself.
-  invitation: {
-    blessing: 'With the divine blessings of our elders',
-    elders: [
-      'Late Shri. Bhagwandas Nayak and',
-      'Smt. Pratibhaben Bhagwandas Nayak',
-    ],
-    invite: 'We warmly invite you to bless and celebrate the wedding of our beloved daughter',
-    brideOf: '(Daughter of Smt. Karishmaben Bhaveshbhai Naik and Shri. Bhaveshbhai Bhagwandas Naik)',
-    joiner: 'with',
-    groomOf: '(Son of Smt. Vaishaliben Hirenbhai Mehta and Shri. Hirenbhai Mehta)',
-    on: 'on',
-    date: '29th January, 2027',
-    place: [
-      'Bhatia Balrakshak Vidyalaya Society,',
-      'TPS Rd, Opp. Veer Savarkar Garden,',
-      'Borivali West, Mumbai - 400092',
-    ],
-  },
+  /*
+   * The first card: the invitation itself, line by line in the order it is read.
+   * Each line says what kind it is, which decides how it is set:
+   *   label   a small heading in gold capitals      strong  names in bold
+   *   ask     a sentence in italics                 text    a plain sentence
+   *   name    the bride or the groom, written large of      who they are the child of
+   *   join    a linking word between gold rules     date    the day, set large
+   *   place   the address, one entry per line
+   */
+  invitation: [
+    ['label', 'With the divine blessings of our elders'],
+    ['strong', ['Late Shri. Bhagwandas Nayak and', 'Smt. Pratibhaben Bhagwandas Nayak']],
+    ['ask', 'We warmly invite you to bless and celebrate the wedding of our beloved daughter'],
+    ['name', 'Mahek'],
+    ['of', '(Daughter of Smt. Karishmaben Bhaveshbhai Naik and Shri. Bhaveshbhai Bhagwandas Naik)'],
+    ['join', 'with'],
+    ['name', 'Tejas'],
+    ['of', '(Son of Smt. Vaishaliben Hirenbhai Mehta and Shri. Hirenbhai Mehta)'],
+    ['join', 'on'],
+    ['date', '29th January, 2027'],
+    ['place', ['Bhatia Balrakshak Vidyalaya Society,', 'TPS Rd, Opp. Veer Savarkar Garden,', 'Borivali West, Mumbai - 400092']],
+  ],
 
   /*
    * The cards that follow the invitation, in this order. On each:
@@ -173,17 +176,11 @@ window.INVITE = {
     photoFocus: '50% 52%',
     hosts: 'Bhavesh, Karishma & Heer Nayak',
     hostsNote: 'and family',
-    awaiting: {
-      label: 'Eagerly awaiting your presence',
-      names: [
-        'Tushar & Bhavna Nayak',
-        'Kaushal & Tejal Purohit',
-      ],
-    },
-    little: {
-      label: 'A special call from the sunshine of our family',
-      names: 'Paarth, Supreet, Radhika, Raahi, Maahi, Pakhi, Shraddha & Vedica',
-    },
+    // each group: a small heading, then the names (one entry per line)
+    groups: [
+      { label: 'Eagerly awaiting your presence', names: ['Tushar & Bhavna Nayak', 'Kaushal & Tejal Purohit'] },
+      { label: 'A special call from the sunshine of our family', names: ['Paarth, Supreet, Radhika, Raahi, Maahi, Pakhi, Shraddha & Vedica'] },
+    ],
     countdown: 'Days to go',
   },
 };
