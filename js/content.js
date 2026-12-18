@@ -1,25 +1,43 @@
 /*
  * Everything a guest reads lives in this one file: names, dates, timings,
- * venues, map links and the lines on each card. Change the words here and
+ * venues, map links and the words on each card. Change the words here and
  * the site follows; nothing else needs touching.
  *
- * Source for the dates, timings, venues and family names: the printed
- * kankotri (Gujarati), pages 2 to 4.
+ * The cards carry the couple's own wording. The wedding-day timings come
+ * from the printed kankotri (Gujarati).
  */
 window.INVITE = {
   bride: 'Mahek',
   groom: 'Tejas',
   hashtag: '#TejasMahektaRahe',
 
-  tagline: 'Two people, two personalities, one slightly filmy love story… and a lifetime to go!',
+  // Hastmelap, Indian time: the moment the countdown on the last card counts down to.
+  weddingAt: '2027-01-29T12:39:00+05:30',
+
+  // The small words: buttons and labels.
+  ui: {
+    eyebrow: 'The wedding of',
+    dateA: '29 · 01 · 2027',
+    dateB: 'Mumbai',
+    openMusic: 'Open with music',
+    openQuiet: 'Open without music',
+    openDirect: 'Go straight to the invitation',
+    skip: 'Skip',
+    home: 'Home',
+    music: 'Music',
+    musicOn: 'Music on',
+    invitation: 'The invitation',
+    venue: 'Venue',
+    directions: 'Get Directions',
+    calendar: 'Add to calendar',
+    replay: 'Replay',
+    days: 'days',
+    hours: 'hours',
+    minutes: 'minutes',
+  },
 
   // The two invocations printed at the top of every kankotri page.
   invocation: ['॥ શ્રી ગણેશાય નમઃ ॥', '॥ શ્રી ભુવનેશ્વરી માઁ ॥'],
-
-  // Hastmelap, Indian time. Drives the countdown and the calendar entry.
-  weddingAt: '2027-01-29T12:39:00+05:30',
-  weddingDay: 'Friday',
-  weddingDate: '29 January 2027',
 
   /*
    * Venues. "Get Directions" opens Google Maps with directions to mapQuery.
@@ -29,131 +47,115 @@ window.INVITE = {
   venues: {
     friends: {
       name: 'Friends Banquets',
-      area: 'Dahisar (West), Mumbai',
       lines: [
-        'H. T. Desai Compound, near Rustomjee International School',
-        'Jaywant Sawant Road, Dahisar (West), Mumbai 400 068',
+        'H. T. Desai Compound, Near Rustomjee International School,',
+        'Jaywant Sawant Road, Dahisar (West), Mumbai',
       ],
       mapQuery: 'Friends Banquet, H. T. Desai Compound, Jaywant Sawant Road, Dahisar West, Mumbai 400068',
       mapUrl: '',
     },
     bhatia: {
-      name: 'Bhatia Balrakshak Hall',
-      area: 'Borivali (West), Mumbai',
+      name: 'Bhatia Balrakshak Vidyalaya Society',
       lines: [
-        'Gate No. 2, Bhatia Balrakshak Chowk, T.P.S. Road',
-        'Opp. Veer Savarkar Garden, Borivali (West), Mumbai 400 092',
+        'Bhatia Bal Rakshak Chowk, TPS Rd, Opp. Veer Savarkar Garden,',
+        'Madhur Society, Borivali West, Mumbai, Maharashtra 400092',
       ],
       mapQuery: 'Bhatia Hall, Gate No. 2, Bhatia Bal Rakshak Chowk, TPS Road, opposite Veer Savarkar Garden, Borivali West, Mumbai 400092',
       mapUrl: '',
     },
   },
 
-  // Lines that drift across the opening scene.
+  // Words that drift across the opening scene, one sentence at a time.
   opening: [
-    'On the ghats of Kashi, where the Ganga carries every prayer…',
-    '…a love story begins, as timeless as Shiva and Parvati.',
+    'From friends sharing countless stories to two hearts dreaming of one future, our journey has been nothing short of magical.',
+    'With Shiv and Parvati’s blessings, here’s to our happily ever after.',
   ],
 
-  story: {
-    kicker: 'Chapter One',
-    title: 'Our Story',
-    // Four frames, told in the couple's own line.
-    beats: [
-      { photo: 'assets/photos/story-1.jpg', scene: 'Scene 1', text: 'Two people', focus: '50% 45%' },
-      { photo: 'assets/photos/story-2.jpg', scene: 'Scene 2', text: 'Two personalities', focus: '50% 55%' },
-      { photo: 'assets/photos/story-3.jpg', scene: 'Scene 3', text: 'One slightly filmy love story…', focus: '55% 60%' },
-      { photo: 'assets/photos/story-4.jpg', scene: 'The climax', text: '…and a lifetime to go!', focus: '48% 78%' },
+  // The first card: the invitation itself.
+  invitation: {
+    blessing: 'With the divine blessings of our elders',
+    elders: [
+      'Late Shri. Bhagwandas Nayak and',
+      'Smt. Pratibhaben Bhagwandas Nayak',
+    ],
+    invite: 'We warmly invite you to bless and celebrate the wedding of our beloved daughter',
+    brideOf: '(Daughter of Smt. Karishmaben Bhaveshbhai Naik and Shri. Bhaveshbhai Bhagwandas Naik)',
+    joiner: 'with',
+    groomOf: '(Son of Smt. Vaishaliben Hirenbhai Mehta and Shri. Hirenbhai Mehta)',
+    on: 'on',
+    date: '29th January, 2027',
+    place: [
+      'Bhatia Balrakshak Vidyalaya Society,',
+      'TPS Rd, Opp. Veer Savarkar Garden,',
+      'Borivali West, Mumbai - 400092',
     ],
   },
 
-  families: {
-    kicker: 'Chapter Two',
-    title: 'Our Families',
-    quote: 'A wedding is not only the meeting of two people, but the sacred coming together of two hearts and two families.',
-    bride: {
-      role: 'The Bride',
-      name: 'Mahek',
-      // each line: who she is to them, then their names
-      lines: [
-        ['Daughter of', 'Smt. Karishma & Shri Bhaveshbhai Nayak'],
-        ['Granddaughter of', 'the late Smt. Pratibha Bhagwandas Vitthaldas Nayak'],
-      ],
-      roots: 'Vadnagar · Mumbai',
-    },
-    groom: {
-      role: 'The Groom',
-      name: 'Tejas',
-      lines: [
-        ['Son of', 'Smt. Vaishaliben & Shri Hirenbhai Mehta'],
-      ],
-      roots: 'Rajkot · Mumbai',
-    },
-    blessings: {
-      label: 'With the blessings of our elders',
-      names: [
-        'Late Smt. Maniben Vitthaldas Panchotiya',
-        'Late Smt. Pratibhaben Bhagwandas Nayak',
-        'Smt. Jyotsnaben Ghanshyam Vyas',
-      ],
-    },
-  },
-
+  /*
+   * The cards that follow the invitation, in this order. On each:
+   *   text      the paragraphs, as written
+   *   photo     a picture of the couple (photoFocus: which part to keep in the arch;
+   *             photoWide: a broad arch, for a picture taken sideways)
+   *   schedule  what happens and when; `key` names the row to pick out
+   *   venue     one of the venues above
+   */
   events: [
     {
-      id: 'mehendi',
-      kicker: 'Chapter Three',
-      title: 'Ganesh Pooja & Mehendi',
-      line: 'With Lord Ganesha’s blessings the celebrations begin, and the henna deepens with love.',
-      // Not printed in the kankotri: fill these in and the card completes itself.
-      day: '',
-      time: '',
-      venue: '',
-      pending: 'Date, time and venue to be shared soon',
-    },
-    {
       id: 'haldi',
-      kicker: 'Chapter Four',
       title: 'Haldi',
       gu: 'પીઠી',
-      line: 'A golden morning of turmeric, laughter and blessings.',
-      day: 'Thursday, 28 January 2027',
-      time: '10:30 AM',
-      venue: 'friends',
-      also: [
-        ['Mandap Muhurat', '7:30 AM'],
-        ['Grah Shanti', '8:00 AM'],
-        ['Lunch', '12:30 PM'],
+      text: [
+        'A daughter is the light that brightens her home and forever holds a special place in her parents’ hearts. As our beloved Mahek gets ready to begin a beautiful new chapter, our hearts are filled with love, happiness and countless blessings for her.',
+        'And now, it’s time to add a little sunshine, colour and haldi to the celebrations! We warmly invite you to join us, share our joy and make this special day even more memorable with your love and blessings.',
       ],
+      photo: 'assets/photos/haldi.jpg',
+      photoFocus: '52% 70%',
+      photoWide: true,
+      day: 'Thursday, 28th January 2027',
+      schedule: [
+        ['Mandap Muhurat', '7:30 am'],
+        ['Grah Shanti', '8:00 am'],
+        ['Pithi', '10:30 am'],
+        ['Lunch', '12:30 pm'],
+      ],
+      key: 'Pithi',
+      venue: 'friends',
     },
     {
       id: 'sangeet',
-      kicker: 'Chapter Five',
-      title: 'Sangeet Sandhya',
+      title: 'Sangeet',
       gu: 'સંગીત સંધ્યા',
-      line: 'A night of sur, taal and dhamaal. We will twirl in garba, dance, sing and gather a bagful of memories. Come dressed to dazzle!',
-      day: 'Thursday, 28 January 2027',
-      time: '6:00 PM',
-      venue: 'friends',
-      also: [
-        ['Rudu Mameru', '4:30 PM'],
-        ['Dinner', '7:30 PM'],
+      text: [
+        'A celebration filled with music, dance, laughter and endless joy! An evening to sway to melodies, twirl to the beats of Garba, sing along and create memories that will stay with us forever.',
+        'So, put on your festive best, bring your dancing shoes and join us as we celebrate this special occasion with lots of love, laughter and togetherness!',
       ],
+      photo: 'assets/photos/sangeet.jpg',
+      photoFocus: '50% 100%',
+      day: 'Thursday, 28th January 2027',
+      schedule: [
+        ['Sangeet Sandhya', '6:00 pm'],
+        ['Dinner', '7:30 pm'],
+      ],
+      key: 'Sangeet Sandhya',
+      venue: 'friends',
     },
     {
       id: 'wedding',
-      kicker: 'Chapter Six',
       title: 'The Wedding',
       gu: 'શુભ લગ્ન',
-      line: 'Seven steps around the sacred fire, seven promises, and the beginning of forever.',
-      day: 'Friday, 29 January 2027',
-      time: '',
-      venue: 'bhatia',
-      schedule: [
-        ['Jaan Aagman', '10:30 AM'],
-        ['Hastmelap', '12:39 PM'],
-        ['Swaruchi Bhojan', '1:00 PM'],
+      text: [
+        'Marriage is not merely the union of two individuals, but a sacred union of two hearts and two families. The seven steps of the Saptapadi are seven vows of companionship, respect, trust and devotion. The pheras taken with the sacred fire as witness are a holy pledge to walk together for life on the path of Dharma, Artha, Kama and Moksha.',
       ],
+      photo: 'assets/photos/wedding.jpg',
+      photoFocus: '50% 100%',
+      day: 'Friday, 29th January 2027',
+      schedule: [
+        ['Baarat Arrival', '10:30 am'],
+        ['Hastmelap', '12:39 pm'],
+        ['Lunch', '1:00 pm'],
+      ],
+      key: 'Hastmelap',
+      venue: 'bhatia',
       calendar: {
         title: 'Mahek & Tejas: The Wedding',
         // 10:30 AM to 3:00 PM IST, written in UTC.
@@ -167,22 +169,21 @@ window.INVITE = {
     kicker: 'With Love',
     title: 'Warm Regards',
     gu: 'રૂડો પ્રસંગ આવ્યો અમ આંગણે, આવજો તમે હેત લઈ',
-    line: 'A joyous occasion is at our doorstep. Come, and bring your love.',
     photo: 'assets/photos/couple-lanterns.jpg',
     photoFocus: '50% 52%',
-    hosts: 'Bhavesh & Karishma Nayak',
+    hosts: 'Bhavesh, Karishma & Heer Nayak',
     hostsNote: 'and family',
     awaiting: {
-      label: 'Eagerly awaiting you',
+      label: 'Eagerly awaiting your presence',
       names: [
         'Tushar & Bhavna Nayak',
         'Kaushal & Tejal Purohit',
-        'Parth · Heer · Supreet · Radhika',
       ],
     },
     little: {
-      label: 'A special call from the little ones',
-      names: 'Heer, Parth, Supreet, Radhika, Shraddha, Vedika, Mahi, Rahi & Pakhi',
+      label: 'A special call from the sunshine of our family',
+      names: 'Paarth, Supreet, Radhika, Raahi, Maahi, Pakhi, Shraddha & Vedica',
     },
+    countdown: 'Days to go',
   },
 };

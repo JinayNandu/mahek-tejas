@@ -1,11 +1,10 @@
 /*
- * The ornament kit: every decorative drawing on the storybook pages.
+ * The ornament kit: every decorative drawing on the invitation cards.
  *
  * One hand throughout: fine gold line-work (which draws itself in when a
- * page opens), with soft pastel fills that bloom in behind it. Each event
+ * card opens), with soft pastel fills that bloom in behind it. Each event
  * gets its own motif, cut from the same cloth:
  *   toran      a doorway hanging, over the invitation
- *   ganesh     Lord Ganesha in a niche, with henna paisleys
  *   haldi      marigold swags and a brass bowl of turmeric
  *   sangeet    dandiya sticks, music and a night sky
  *   mandap     the wedding canopy, kalash and sacred fire
@@ -82,7 +81,7 @@ window.Art = (function () {
     return { line: 'M' + x1 + ',' + y1 + 'Q' + f(mx) + ',' + f(my) + ' ' + x2 + ',' + y2, flowers: s };
   }
 
-  // ---- the frame round every page ---------------------------------------
+  // ---- the frame round every card ---------------------------------------
 
   /*
    * A double gold line with a cusped arch across the top, after the arch on
@@ -128,7 +127,7 @@ window.Art = (function () {
       '</svg>';
   }
 
-  // ---- motifs, one per chapter -------------------------------------------
+  // ---- motifs, one per card ----------------------------------------------
 
   // A toran: the hanging of mango leaves and marigolds over a doorway that welcomes guests in.
   function toran() {
@@ -141,58 +140,6 @@ window.Art = (function () {
     return '<svg viewBox="0 0 300 52" aria-hidden="true">' +
       ink('M6,5Q150,18 294,5') +
       tint(hang + lotus(150, 14, 0.5).replace('scale(0.5)', 'scale(0.5) rotate(180)') + bell(150, 30, 0.6), 1) +
-      '</svg>';
-  }
-
-  function clapper() {
-    return '<svg viewBox="0 0 64 54" aria-hidden="true">' +
-      tint('<path d="M9,22H55V48a3,3 0 0 1 -3,3H12a3,3 0 0 1 -3,-3Z" fill="#F7E9E4"/><path d="M8,11L52,3.5 54,14 10,21.5Z" fill="#E9C4C2"/>') +
-      ink('M9,22H55V48a3,3 0 0 1 -3,3H12a3,3 0 0 1 -3,-3Z') +
-      ink('M8,11L52,3.5 54,14 10,21.5Z') +
-      ink('M17,9.5l6,10M28,7.6l6,10M39,5.7l6,10', 2) +
-      ink('M16,32H48M16,40H38', 3) +
-      '</svg>';
-  }
-
-  // Two families, one thread: an unbroken loop with a lotus where it crosses.
-  function knot() {
-    return '<svg viewBox="0 0 150 34" aria-hidden="true">' +
-      ink('M75,17C58,-1 26,0 26,17C26,34 58,35 75,17C92,-1 124,0 124,17C124,34 92,35 75,17Z') +
-      ink('M2,17H18M132,17H148', 2) +
-      tint('<circle cx="75" cy="17" r="3.4" fill="' + ROSE + '"/><circle cx="75" cy="17" r="5.6" fill="none" stroke="' + GOLD + '" stroke-width=".8"/>', 3) +
-      '</svg>';
-  }
-
-  // Lord Ganesha in a lamp-lit niche, with mehendi paisleys either side.
-  function ganesh() {
-    const paisley = 'M0,34C-22,28 -27,2 -12,-15C-1,-28 21,-30 26,-15C29,-5 20,3 11,-1C5,-4 6,-12 12,-12';
-    const side = (x, flip) =>
-      '<g transform="translate(' + x + ' 92) scale(' + (flip ? -1 : 1) + ' 1)">' +
-      tint('<path d="M0,34C-22,28 -27,2 -12,-15C-1,-28 21,-30 26,-15C29,-5 20,3 11,-1C3,-5 -6,6 0,34Z" fill="#E3EAD4" opacity=".9"/>', 2) +
-      ink(paisley, 2, 'stroke="#A8785C"') +
-      ink('M-2,24C-14,18 -17,2 -8,-9C0,-18 13,-19 17,-11', 4, 'stroke="#A8785C" stroke-width=".9"') +
-      tint('<g fill="#A8785C"><circle cx="-4" cy="6" r="1.5"/><circle cx="1" cy="-3" r="1.3"/><circle cx="8" cy="-9" r="1.1"/><circle cx="-7" cy="16" r="1.3"/></g>' +
-        leaf(-26, 30, 20, -52) + leaf(-34, 12, 16, -76) + leaf(-30, -8, 14, -108) + leaf(28, 34, 16, 60), 4) +
-      ink('M-4,40C-22,36 -36,22 -36,-6', 3, 'stroke="' + SAGE_D + '"') +
-      '</g>';
-    return '<svg viewBox="0 0 320 150" aria-hidden="true">' +
-      tint('<path d="M110,146V72C110,40 160,14 160,14C160,14 210,40 210,72V146Z" fill="url(#aLav)" opacity=".75"/><circle cx="160" cy="84" r="40" fill="#FFF3D6" opacity=".7"/>') +
-      ink('M110,146V72C110,40 160,14 160,14C160,14 210,40 210,72V146') +
-      ink('M117,146V74C117,46 160,23 160,23C160,23 203,46 203,74V146', 1, 'stroke="' + GOLD_L + '" stroke-width=".9"') +
-      ink('M98,146H222M104,149.5H216', 2) +
-      '<g transform="translate(160 84)">' +
-      tint('<path d="M-17,-12C-40,-34 -60,-6 -44,14C-37,23 -25,20 -19,8Z" fill="#F6D9D4"/><path d="M17,-12C40,-34 60,-6 44,14C37,23 25,20 19,8Z" fill="#F6D9D4"/>' +
-        '<path d="M-19,-13C-14,-30 14,-30 19,-13L19,8C19,18 14,25 8,29L14,48C10,44 13,38 19,39C27,41 27,52 17,56C6,60 -5,52 -7,38C-9,27 -18,22 -19,8Z" fill="#FCEDE6"/>' +
-        '<path d="M-13,-26L-9,-42 -3,-33 0,-46 3,-33 9,-42 13,-26Z" fill="url(#aGold)"/>', 2) +
-      ink('M-17,-12C-40,-34 -60,-6 -44,14C-37,23 -25,20 -19,8', 1) + ink('M17,-12C40,-34 60,-6 44,14C37,23 25,20 19,8', 1) +
-      ink('M-19,-13C-14,-30 14,-30 19,-13', 2) +
-      ink('M-19,8C-18,22 -9,27 -7,38C-5,52 6,60 17,56C27,52 27,41 19,39C13,38 10,44 14,48', 2) +
-      ink('M19,8C19,18 14,25 8,29', 3) +
-      ink('M-13,-26L-9,-42 -3,-33 0,-46 3,-33 9,-42 13,-26M-15,-26H15', 3) +
-      ink('M-13,-5q4,-4.5 8,0M5,-5q4,-4.5 8,0', 4) + ink('M9,24q9,1 12,9', 4) +
-      tint('<circle cx="0" cy="-17" r="2" fill="' + ROSE + '"/><path d="M21,53q4.5,-9 9,0q-4.5,3.4 -9,0Z" fill="#F4CE7A" stroke="' + GOLD_D + '" stroke-width=".6"/><circle cx="0" cy="-50" r="2.2" fill="' + ROSE + '"/>', 5) +
-      '</g>' +
-      side(62, false) + side(258, true) +
       '</svg>';
   }
 
@@ -304,12 +251,12 @@ window.Art = (function () {
     play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.500v11l9-5.500Z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7.500" y="6.500" width="3.200" height="11" rx="1"/><rect x="13.300" y="6.500" width="3.200" height="11" rx="1"/></svg>',
     replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200"/><path d="M5 5.500v4h4"/></svg>',
-    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-1.600-4.600-2-7.500-1.700v12c2.900-.300 5.500.100 7.500 1.700 2-1.600 4.600-2 7.500-1.700v-12C16.600 5 14 5.400 12 7Z"/><path d="M12 7v12"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 9.500l5.500 5.500 5.500-5.500"/></svg>',
   };
 
   return {
     defs: defs, frame: frame, rule: rule, lotus: lotus, marigold: marigold, bell: bell,
-    toran: toran, clapper: clapper, knot: knot, ganesh: ganesh, haldi: haldi, sangeet: sangeet, mandap: mandap, lamps: lamps,
+    toran: toran, haldi: haldi, sangeet: sangeet, mandap: mandap, lamps: lamps,
     icon: icon,
   };
 })();
