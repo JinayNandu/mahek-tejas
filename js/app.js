@@ -256,7 +256,7 @@
     }
     paintMusic();
   }
-  bgm.addEventListener('error', function () { musicOn = false; paintMusic(); $('navMusic').hidden = true; $('openMusic').hidden = true; });
+  bgm.addEventListener('error', function () { musicOn = false; paintMusic(); $('navMusic').hidden = true; });
   document.addEventListener('visibilitychange', function () {
     if (!musicOn) return;
     if (document.hidden) bgm.pause(); else { const p = bgm.play(); if (p && p.catch) p.catch(function () {}); }
@@ -385,10 +385,11 @@
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ready); setTimeout(ready, 2200); } else ready();
 
     if (store.get('seen')) $('openDirect').hidden = false;
-    $('openMusic').addEventListener('click', function () { music(true); if (reduced) Intro.skip(); else Intro.play(); });
-    $('openQuiet').addEventListener('click', function () { if (reduced) Intro.skip(); else Intro.play(); });
+    // One tap opens the invitation: the film begins and the music with it. The music
+    // switch comes on screen at the same moment, so a guest can silence it at once.
+    $('open').addEventListener('click', function () { $('bar').hidden = false; music(true); if (reduced) Intro.skip(); else Intro.play(); });
+    // Someone who has seen the film before may go straight to the cards, quietly.
     $('openDirect').addEventListener('click', function () { Intro.skip(); });
-    $('skip').addEventListener('click', function () { Intro.skip(); });
 
     if (direct >= 0) Intro.skip();
 
