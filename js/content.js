@@ -82,10 +82,10 @@ window.INVITE = {
    */
   invitation: [
     ['label', 'With the divine blessings of our elders'],
-    ['strong', ['Late Shri. Bhagwandas Naik and', 'Smt. Pratibhaben Bhagwandas Naik']],
+    ['strong', ['Late Shri. Bhagwandas Nayak and', 'Smt. Pratibhaben Bhagwandas Nayak']],
     ['ask', 'We warmly invite you to bless and celebrate the wedding of our beloved daughter'],
     ['name', 'Mahek'],
-    ['of', '(Daughter of Smt. Karishmaben Bhaveshbhai Naik and Shri. Bhaveshbhai Bhagwandas Naik)'],
+    ['of', '(Daughter of Smt. Karishmaben Bhaveshbhai Nayak and Shri. Bhaveshbhai Bhagwandas Nayak)'],
     ['join', 'with'],
     ['name', 'Tejas'],
     ['of', '(Son of Smt. Vaishaliben Hirenbhai Mehta and Shri. Hirenbhai Mehta)'],
@@ -174,11 +174,11 @@ window.INVITE = {
     gu: 'રૂડો પ્રસંગ આવ્યો અમ આંગણે, આવજો તમે હેત લઈ',
     photo: 'assets/photos/couple-lanterns.jpg',
     photoFocus: '50% 52%',
-    hosts: 'Bhavesh, Karishma & Heer Naik',
+    hosts: 'Bhavesh, Karishma & Heer Nayak',
     hostsNote: 'and family',
     // each group: a small heading, then the names (one entry per line)
     groups: [
-      { label: 'Eagerly awaiting your presence', names: ['Tushar & Bhavna Naik', 'Kaushal & Tejal Purohit'] },
+      { label: 'Eagerly awaiting your presence', names: ['Tushar & Bhavna Nayak', 'Kaushal & Tejal Purohit'] },
       { label: 'A special call from the sunshine of our family', names: ['Paarth, Supreet, Radhika, Raahi, Maahi, Pakhi, Shraddha & Vedica'] },
     ],
     countdown: 'Days to go',
