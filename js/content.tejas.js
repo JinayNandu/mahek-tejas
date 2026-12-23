@@ -1,0 +1,170 @@
+/*
+ * The groom's family's edition: everything a guest of Tejas's side reads.
+ * It is laid out exactly like js/content.js (the bride's family's edition),
+ * where each part is explained.
+ *
+ * The first card, the Haldi card, the wedding-day timings and the Warm Regards
+ * card carry the Mehta family's own wording (Tejas's document, December 2026).
+ * The Sangeet card is the same on both sides: if it changes in js/content.js,
+ * change it here as well.
+ */
+window.INVITE = {
+  bride: 'Mahek',
+  groom: 'Tejas',
+  // This side names the groom first: "Tejas & Mahek" wherever the two names stand together.
+  groomFirst: true,
+  hashtag: '#TejasMahektaRahe',
+
+  // Hastmelap, Indian time: the moment the countdown on the last card counts down to.
+  weddingAt: '2027-01-29T12:39:00+05:30',
+
+  // The small words: buttons and labels.
+  ui: {
+    eyebrow: 'The wedding of',
+    dateA: '29 · 01 · 2027',
+    dateB: 'Mumbai',
+    open: 'Open the invitation',
+    openDirect: 'Go straight to the invitation',
+    home: 'Home',
+    music: 'Music',
+    musicOn: 'Music on',
+    invitation: 'The invitation',
+    venue: 'Venue',
+    directions: 'Get Directions',
+    calendar: 'Add to calendar',
+    replay: 'Replay',
+    days: 'days',
+    hours: 'hours',
+    minutes: 'minutes',
+  },
+
+  // The two invocations at the top of the first card, as the family wrote them.
+  invocation: ['॥ Shree Ganeshay Namah ॥', '॥ Shree Mahaviray Namah ॥'],
+
+  venues: {
+    friends: {
+      name: 'Friends Banquets',
+      lines: [
+        'H. T. Desai Compound, Near Rustomjee International School,',
+        'Jaywant Sawant Road, Dahisar (West), Mumbai',
+      ],
+      mapQuery: 'Friends Banquet, H. T. Desai Compound, Jaywant Sawant Road, Dahisar West, Mumbai 400068',
+      mapUrl: '',
+    },
+    bhatia: {
+      name: 'Bhatia Hall, Bhatia Balrakshak Vidyalaya Society',
+      lines: [
+        'Bhatia Bal Rakshak Chowk, TPS Rd, Opp. Veer Savarkar Garden,',
+        'Madhur Society, Borivali West, Mumbai, Maharashtra 400092',
+      ],
+      mapQuery: 'Bhatia Hall, Gate No. 2, Bhatia Bal Rakshak Chowk, TPS Road, opposite Veer Savarkar Garden, Borivali West, Mumbai 400092',
+      mapUrl: '',
+    },
+  },
+
+  // Words that drift across the opening scene, one sentence at a time.
+  opening: [
+    'From friends sharing countless stories to two hearts dreaming of one future, our journey has been nothing short of magical.',
+    'With Shiv and Parvati’s blessings, here’s to our happily ever after.',
+  ],
+
+  // The first card: the invitation itself, line by line in the order it is read.
+  invitation: [
+    ['label', 'With the divine blessings of our elders'],
+    // ('long': these names are set a touch smaller, so each stays on one line on a narrow phone)
+    ['strong', ['Late Smt. Bharatiben Shashikant Mehta', 'and', 'Shri Shashikant Ramji Mehta'], 'long'],
+    ['ask', 'We warmly invite you to bless and celebrate the wedding of our beloved son'],
+    ['name', 'Tejas'],
+    ['of', '(Son of Smt. Vaishaliben Hirenbhai Mehta and Shri. Hirenbhai Shashikant Mehta)'],
+    ['join', 'with'],
+    ['name', 'Mahek'],
+    ['of', '(Daughter of Smt. Karishmaben Bhaveshbhai Nayak and Shri. Bhaveshbhai Bhagwandas Nayak)'],
+    ['join', 'on'],
+    ['date', '29th January, 2027'],
+    ['place', ['Bhatia Hall,', 'Bhatia Balrakshak Vidyalaya Society,', 'TPS Rd, Opp. Veer Savarkar Garden,', 'Borivali West, Mumbai – 400092']],
+  ],
+
+  /*
+   * The cards that follow the invitation, in this order.
+   * A row of a schedule may carry a third entry: a note set small under the name.
+   */
+  events: [
+    {
+      id: 'haldi',
+      title: 'Haldi',
+      gu: 'પીઠી',
+      text: [
+        'Our son, the sun of our lives, is ready to shine even brighter!',
+        'Now, as he steps into a new chapter to brighten Mahek’s life with a little sunshine and the colours of haldi, we warmly invite you to celebrate this golden moment with us and shower him with your blessings.',
+      ],
+      photo: 'assets/photos/haldi.jpg',
+      photoFocus: '52% 70%',
+      photoWide: true,
+      day: 'Thursday, 28th January 2027',
+      schedule: [
+        ['Haldi', '10:30 am'],
+        ['Lunch', '12:30 pm'],
+      ],
+      key: 'Haldi',
+      venue: 'friends',
+    },
+    {
+      // The same card as the bride's side.
+      id: 'sangeet',
+      title: 'Sangeet',
+      gu: 'સંગીત સંધ્યા',
+      text: [
+        'A celebration filled with music, dance, laughter and endless joy! An evening to sway to melodies, twirl to the beats of Garba, sing along and create memories that will stay with us forever.',
+        'So, put on your festive best, bring your dancing shoes and join us as we celebrate this special occasion with lots of love, laughter and togetherness!',
+      ],
+      photo: 'assets/photos/sangeet.jpg',
+      photoFocus: '50% 100%',
+      day: 'Thursday, 28th January 2027',
+      schedule: [
+        ['Sangeet Sandhya', '6:00 pm'],
+        ['Dinner', '7:30 pm'],
+      ],
+      key: 'Sangeet Sandhya',
+      venue: 'friends',
+    },
+    {
+      id: 'wedding',
+      title: 'The Wedding',
+      gu: 'શુભ લગ્ન',
+      text: [
+        'Marriage is not merely the union of two individuals, but a sacred union of two hearts and two families. The seven steps of the Saptapadi are seven vows of companionship, respect, trust and devotion. The pheras taken with the sacred fire as witness are a holy pledge to walk together for life on the path of Dharma, Artha, Kama and Moksha.',
+      ],
+      photo: 'assets/photos/wedding.jpg',
+      photoFocus: '50% 100%',
+      day: 'Friday, 29th January 2027',
+      schedule: [
+        ['Baarat Prasthan', '9:30 am', '(from Veer Savarkar garden)'],
+        ['Hastmelap', '12:39 pm'],
+        ['Lunch', '1:00 pm'],
+      ],
+      key: 'Hastmelap',
+      venue: 'bhatia',
+      calendar: {
+        title: 'Tejas & Mahek: The Wedding',
+        // 9:30 AM (the baarat sets out) to 3:00 PM IST, written in UTC.
+        start: '20270129T040000Z',
+        end: '20270129T093000Z',
+      },
+    },
+  ],
+
+  regards: {
+    kicker: 'With Love',
+    title: 'Warm Regards',
+    gu: 'રૂડો પ્રસંગ આવ્યો અમ આંગણે, આવજો તમે હેત લઈ',
+    photo: 'assets/photos/couple-lanterns.jpg',
+    photoFocus: '50% 52%',
+    hosts: 'Hiren, Vaishali',
+    hostsNote: 'and Mehta family',
+    // A group with no names under it is set as a line of its own.
+    groups: [
+      { label: 'Eagerly awaiting your presence', names: [] },
+    ],
+    countdown: 'Days to go',
+  },
+};

@@ -3,7 +3,8 @@
  * each turning like a leaf to uncover the next, moving on by themselves
  * (and pausing whenever a guest takes over).
  *
- * All the words come from js/content.js.
+ * All the words come from the edition's content file: js/content.js, or its
+ * Gujarati or groom's-side sibling.
  */
 (function () {
   'use strict';
@@ -14,6 +15,8 @@
   const SITE = window.INVITE_SITE || {};
   const EVENTS = D.events.filter((ev) => !SITE.cards || SITE.cards.indexOf(ev.id) >= 0);
   const asset = (p) => (SITE.root || '') + p;
+  // The two names in the order this edition says them: the groom's family's edition names him first.
+  const PAIR = D.groomFirst ? [D.groom, D.bride] : [D.bride, D.groom];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -43,7 +46,7 @@
   const rise = (html, tag, cls, extra, css) => '<' + (tag || 'div') + (cls ? ' class="' + cls + '"' : '') + ' data-in style="--d:' + (step++) + (css ? ';' + css : '') + '"' + (extra ? ' ' + extra : '') + '>' + html + '</' + (tag || 'div') + '>';
   const directions = (v) => '<a class="btn btn--solid" href="' + esc(mapUrl(v)) + '" target="_blank" rel="noopener">' + Art.icon.pin + esc(T.directions) + '</a>';
   // a photograph of the couple in a gold arch
-  const arch = (photo, focus) => '<div class="arch__img"><img src="' + esc(asset(photo)) + '" alt="' + esc(D.bride + ' & ' + D.groom) + '" loading="lazy" decoding="async" style="object-position:' + esc(focus || '50% 50%') + '"></div>';
+  const arch = (photo, focus) => '<div class="arch__img"><img src="' + esc(asset(photo)) + '" alt="' + esc(PAIR.join(' & ')) + '" loading="lazy" decoding="async" style="object-position:' + esc(focus || '50% 50%') + '"></div>';
 
   /*
    * The first card: the invitation itself, worded as the family wrote it. The content
@@ -54,9 +57,18 @@
   function cardInvite() {
     const lines = (v) => (Array.isArray(v) ? v : [v]).map(esc).join('<br>');
     return rise(Art.toran(), 'div', 'art invite__art') +
-      rise(D.invocation.map((t) => '<span>' + esc(t) + '</span>').join(''), 'p', 'invite__gu') +
-      D.invitation.map((b) => rise(b[0] === 'join' ? '<span>' + esc(b[1]) + '</span>' : lines(b[1]), b[0] === 'name' ? 'h2' : 'p', 'invite__' + b[0])).join('');
+      // (an invocation written in English letters is set in the page's own serif)
+      rise(D.invocation.map((t) => '<span>' + esc(t) + '</span>').join(''), 'p', 'invite__gu' + (/[A-Za-z]/.test(D.invocation.join('')) ? ' invite__gu--latin' : '')) +
+      // (a line may name a variant of its kind as a third entry: ['strong', [...], 'long'])
+      D.invitation.map((b) => rise(b[0] === 'join' ? '<span>' + esc(b[1]) + '</span>' : lines(b[1]), b[0] === 'name' ? 'h2' : 'p', 'invite__' + b[0] + (b[2] ? ' invite__' + b[0] + '--' + b[2] : ''))).join('');
   }
+
+  // One row of a day's timings: the time, a gold diamond, what happens then. A row may
+  // carry a note (a third entry), set small under its name.
+  const planRow = (r, key) => {
+    const cls = [r[0] === key ? 'is-key' : '', r[2] ? 'has-note' : ''].filter(Boolean).join(' ');
+    return '<li' + (cls ? ' class="' + cls + '"' : '') + '><span class="plan__t">' + time(r[1]) + '</span><i></i><span class="plan__n">' + esc(r[0]) + (r[2] ? ' <small>' + esc(r[2]) + '</small>' : '') + '</span></li>';
+  };
 
   // Haldi, Sangeet, the Wedding: the words, the day, the timings, the venue.
   function cardEvent(ev, art) {
@@ -68,7 +80,7 @@
       rise(ev.text.map((p) => '<p>' + esc(p) + '</p>').join(''), 'div', 'prose' + (ev.lead ? ' prose--verse' : '')) +
       (ev.photo ? rise(arch(ev.photo, ev.photoFocus), 'div', 'arch arch--mid' + (ev.photoWide ? ' arch--wide' : '')) : '') +
       rise(esc(ev.day), 'p', 'when') +
-      rise(ev.schedule.map((r) => '<li' + (r[0] === ev.key ? ' class="is-key"' : '') + '><span class="plan__t">' + time(r[1]) + '</span><i></i><span class="plan__n">' + esc(r[0]) + '</span></li>').join(''), 'ul', 'plan') +
+      rise(ev.schedule.map((r) => planRow(r, ev.key)).join(''), 'ul', 'plan') +
       (ev.extra ? rise('<p class="where__label">' + esc(ev.extra.label) + '</p><p class="extra__names">' + ev.extra.names.map(esc).join('<br>') + '</p>', 'div', 'extra') : '') +
       rise('<p class="where__label">' + esc(v.label || T.venue) + '</p><p class="where__name">' + esc(v.name) + '</p><p class="where__addr">' + esc(v.lines.join(' ')) + '</p>', 'div', 'where') +
       rise(directions(v) + (ev.calendar ? '<a class="btn btn--small" href="' + esc(calUrl(ev)) + '" target="_blank" rel="noopener">' + Art.icon.cal + esc(T.calendar) + '</a>' : ''), 'div', 'actions');
@@ -84,7 +96,10 @@
       (R.verse ? rise(R.verse.map((l) => '<span>' + esc(l) + '</span>').join(''), 'p', 'regards__verse') : '') +
       rise(esc(R.hosts), 'h3', 'regards__hosts') +
       (R.hostsNote ? rise(esc(R.hostsNote), 'p', 'regards__note') : '') +
-      R.groups.map((g) => rise('<p class="regards__label">' + esc(g.label) + '</p><p class="regards__people">' + g.names.map(esc).join('<br>') + '</p>', 'div', 'regards__group')).join('') +
+      // (a group with no names under it is a line that stands by itself)
+      R.groups.map((g) => rise(g.names && g.names.length
+        ? '<p class="regards__label">' + esc(g.label) + '</p><p class="regards__people">' + g.names.map(esc).join('<br>') + '</p>'
+        : '<p class="regards__line">' + esc(g.label) + '</p>', 'div', 'regards__group')).join('') +
       rise('<p class="regards__label">' + esc(R.countdown) + '</p><div class="count" id="count"></div>', 'div', 'regards__group', 'id="countWrap"') +
       rise(esc(D.hashtag), 'p', 'regards__tag') +
       rise('<button class="btn btn--small" type="button" data-act="replay">' + Art.icon.replay + esc(T.replay) + '</button>', 'div', 'actions');
@@ -114,7 +129,7 @@
   function build() {
     // the small words on the page come from the content file, so each edition speaks its own language
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), (el) => { const v = T[el.getAttribute('data-t')]; if (v) el.textContent = v; });
-    $('nameA').textContent = D.bride; $('nameB').textContent = D.groom;
+    $('nameA').textContent = PAIR[0]; $('nameB').textContent = PAIR[1];
     const holder = document.createElement('div');
     holder.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + Art.defs + '</defs></svg>';
     document.body.appendChild(holder.firstChild);
